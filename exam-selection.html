@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select Exam | Rank - Up</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/anti-style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="logo">
+          <div class="logo-icon">R</div>
+          <span class="logo-text">Rank - Up</span>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="exam-select-page">
+          <div class="exam-select-hero">
+            <div>
+              <p class="exam-kicker">Choose your goal</p>
+              <h1>Which competitive exam are you preparing for?</h1>
+              <p>Pick your exam track before entering Rank - Up. GATE CSE is ready now; the other tracks are being prepared.</p>
+            </div>
+            <div class="exam-hero-badge">
+              <span id="user-initial">R</span>
+              <strong id="user-name">Player</strong>
+              <small>Logged in</small>
+            </div>
+          </div>
+
+          <div id="exam-notice" class="exam-notice" hidden></div>
+
+          <div class="exam-grid stagger-group">
+            <button class="exam-card available" data-exam-id="gate-cse">
+              <div class="exam-card-top">
+                <h2>GATE CSE</h2>
+                <span>Ready</span>
+              </div>
+              <p>Aptitude, programming, CS fundamentals, and placement-style practice.</p>
+              <div class="exam-tags">
+                <span>Computer Science</span>
+                <span>Engineering</span>
+                <span>Core</span>
+              </div>
+              <div class="exam-card-action">Continue to dashboard</div>
+            </button>
+
+            <button class="exam-card" data-exam-title="JEE Main">
+              <div class="exam-card-top">
+                <h2>JEE Main</h2>
+                <span>Soon</span>
+              </div>
+              <p>Preparation track for engineering entrance practice.</p>
+              <div class="exam-tags">
+                <span>Physics</span>
+                <span>Chemistry</span>
+                <span>Maths</span>
+              </div>
+              <div class="exam-card-action">Notify me soon</div>
+            </button>
+
+            <button class="exam-card" data-exam-title="GATE ENTC">
+              <div class="exam-card-top">
+                <h2>GATE ENTC</h2>
+                <span>Soon</span>
+              </div>
+              <p>Preparation track for Electronics and Telecommunication.</p>
+              <div class="exam-tags">
+                <span>Electronics</span>
+                <span>Signals</span>
+                <span>Networks</span>
+              </div>
+              <div class="exam-card-action">Notify me soon</div>
+            </button>
+
+            <button class="exam-card" data-exam-title="NEET">
+              <div class="exam-card-top">
+                <h2>NEET</h2>
+                <span>Soon</span>
+              </div>
+              <p>Preparation track for medical entrance practice.</p>
+              <div class="exam-tags">
+                <span>Biology</span>
+                <span>Physics</span>
+                <span>Chemistry</span>
+              </div>
+              <div class="exam-card-action">Notify me soon</div>
+            </button>
+
+            <button class="exam-card" data-exam-title="Government Jobs">
+              <div class="exam-card-top">
+                <h2>Government Jobs</h2>
+                <span>Soon</span>
+              </div>
+              <p>Preparation track for aptitude, reasoning, GK, and job exams.</p>
+              <div class="exam-tags">
+                <span>SSC</span>
+                <span>Banking</span>
+                <span>Railway</span>
+              </div>
+              <div class="exam-card-action">Notify me soon</div>
+            </button>
+
+            <button class="exam-card" data-exam-title="UPSC">
+              <div class="exam-card-top">
+                <h2>UPSC</h2>
+                <span>Soon</span>
+              </div>
+              <p>Preparation track for civil services foundation.</p>
+              <div class="exam-tags">
+                <span>GS</span>
+                <span>Current Affairs</span>
+                <span>Essay</span>
+              </div>
+              <div class="exam-card-action">Notify me soon</div>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const savedDB = localStorage.getItem("rankup_db");
+      const state = savedDB ? JSON.parse(savedDB) : {};
+
+      if (!state.user) {
+        window.location.replace("./index.html");
+      }
+
+      const username = state.user?.username || "Player";
+      document.getElementById("user-name").textContent = username;
+      document.getElementById("user-initial").textContent = username.charAt(0).toUpperCase() || "R";
+
+      // Decorate DOM nodes dynamcially for the AAA-Gaming aesthetic
+      document.querySelectorAll('.exam-card').forEach(card => {
+        if (card.classList.contains('available')) {
+          const bg = document.createElement('div');
+          bg.className = 'cyber-grid-bg';
+          card.appendChild(bg);
+        } else {
+          card.classList.add('locked-mission');
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        const gateCard = event.target.closest('[data-exam-id="gate-cse"]');
+        const unavailableCard = event.target.closest("[data-exam-title]");
+        const notice = document.getElementById("exam-notice");
+
+        if (gateCard) {
+          gateCard.classList.add("hyper-warp-active");
+          const warpWrap = document.createElement("div");
+          warpWrap.className = "dashboard-hyperwarp";
+          document.body.appendChild(warpWrap);
+
+          setTimeout(() => {
+            state.selectedExam = "gate-cse";
+            state.examNotice = "";
+            state.tab = "dashboard";
+            localStorage.setItem("rankup_db", JSON.stringify(state));
+            window.location.href = "./index.html?tab=dashboard";
+          }, 1000);
+          return;
+        }
+
+        if (unavailableCard) {
+          const title = unavailableCard.dataset.examTitle;
+          notice.hidden = false;
+          notice.innerHTML = `<span style="color:#ff003c;">[SYSTEM ALERT]</span> <strong>${title}</strong> access restricted. Please choose GATE CSE base track.`;
+          notice.style.borderColor = "rgba(255,0,0,0.5)";
+          
+          unavailableCard.classList.remove("shake-error");
+          void unavailableCard.offsetWidth; // trigger reflow
+          unavailableCard.classList.add("shake-error");
+        }
+      });
+    </script>
+  </body>
+</html>
