@@ -87,6 +87,7 @@ Rank - Up transforms the learning experience into an immersive, cyberpunk-style 
 * **Detailed Analytics:** Provide heatmaps and weak-point analysis to help students focus on specific sub-topics.
 
 ## 👥 Team Members
-* **[Your Name]** - Full Stack Developer / UI Designer
-* **[Placeholder Name 2]** - Frontend Developer
-* **[Placeholder Name 3]** - Content/Data Engineer
+* **Vaibhav Nawale** - Full Stack Developer / UI Designer
+* **Ayush Matkar** - Backend Developer
+* **Bhakti Udage** - Content/Data Engineer
+* **Shweta Pawar** - Fronted Developer
