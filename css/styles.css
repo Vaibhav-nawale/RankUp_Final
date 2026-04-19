@@ -46,17 +46,39 @@ body {
   background-position: center bottom;
   z-index: -2;
   animation: drive-bg 15s ease-in-out infinite alternate;
-  background-image: url('../assets/images/bg_dashboard.png'); /* fallback */
+  background-image: url('../assets/images/bg_dashboard.png');
+  /* fallback */
   transition: background-image 0.5s ease-in-out;
 }
 
-.theme-dashboard::before { background-image: url('../assets/images/bg_dashboard.png'); }
-.theme-login::before { background-image: url('../assets/images/bg_dashboard.png'); }
-.theme-games::before { background-image: url('../assets/images/bg_arena.png'); }
-.theme-leaderboard::before { background-image: url('../assets/images/bg_hall.png'); }
-.theme-doubts::before { background-image: url('../assets/images/bg_library.png'); }
-.theme-profile::before { background-image: url('../assets/images/bg_profile.png'); }
-.theme-friends::before { background-image: url('../assets/images/bg_dashboard.png'); filter: hue-rotate(140deg); }
+.theme-dashboard::before {
+  background-image: url('../assets/images/bg_dashboard.png');
+}
+
+.theme-login::before {
+  background-image: url('../assets/images/bg_dashboard.png');
+}
+
+.theme-games::before {
+  background-image: url('../assets/images/bg_arena.png');
+}
+
+.theme-leaderboard::before {
+  background-image: url('../assets/images/bg_hall.png');
+}
+
+.theme-doubts::before {
+  background-image: url('../assets/images/bg_library.png');
+}
+
+.theme-profile::before {
+  background-image: url('https://t3.ftcdn.net/jpg/17/70/09/56/240_F_1770095606_FbwXOoYdHh4J8pFPHICLTw7RFjC8AQvo.jpg');
+}
+
+.theme-friends::before {
+  background-image: url('../assets/images/bg_dashboard.png');
+  filter: hue-rotate(140deg);
+}
 
 .app::after {
   content: '';
@@ -68,8 +90,13 @@ body {
 }
 
 @keyframes drive-bg {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.08); }
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.08);
+  }
 }
 
 @keyframes grid-pan {
@@ -315,7 +342,10 @@ body {
 .card::after {
   content: '';
   position: absolute;
-  top: 0; left: -100%; width: 50%; height: 100%;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
   background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
   transform: skewX(-20deg);
   transition: 0.5s;
@@ -332,7 +362,10 @@ body {
 .card::before {
   content: '';
   position: absolute;
-  top: -50%; left: -50%; width: 200%; height: 200%;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
   background: radial-gradient(circle at center, rgba(0, 245, 212, 0.15) 0%, transparent 50%);
   pointer-events: none;
   z-index: -1;
@@ -346,8 +379,15 @@ body {
 }
 
 @keyframes pulse-glow-bg {
-  0% { transform: scale(0.8); opacity: 0.8; }
-  100% { transform: scale(1.2); opacity: 1; }
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
 }
 
 .card-title {

@@ -14,8 +14,8 @@ if (!document.getElementById("games-css")) {
 
     /* Premium Gamified Cards */
     .game-hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 20px; margin-bottom: 40px; }
-    .game-card { background: rgba(0, 0, 0, 0.2); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(0, 245, 212, 0.3); border-top: 2px solid rgba(0, 245, 212, 0.8); border-radius: 20px; padding: 30px 24px; text-align: center; transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 245, 212, 0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; cursor: pointer; }
-    .game-card:hover { transform: translateY(-10px) scale(1.05); border-color: rgba(0, 245, 212, 1); box-shadow: 0 20px 50px rgba(0, 245, 212, 0.3), inset 0 0 40px rgba(0, 245, 212, 0.2); z-index: 20; background: rgba(0, 0, 0, 0.3); }
+    .game-card { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(0, 245, 212, 0.3); border-top: 2px solid rgba(0, 245, 212, 0.8); border-radius: 20px; padding: 30px 24px; text-align: center; transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 245, 212, 0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; cursor: pointer; }
+    .game-card:hover { transform: translateY(-10px) scale(1.05); border-color: rgba(0, 245, 212, 1); box-shadow: 0 20px 50px rgba(0, 245, 212, 0.3), inset 0 0 40px rgba(0, 245, 212, 0.2); z-index: 20; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
     .game-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at top, rgba(0, 245, 212, 0.15), transparent 70%); pointer-events: none; z-index: -1; transition: opacity 0.4s; opacity: 0.5; }
     .game-card:hover::before { opacity: 1; background: radial-gradient(circle at top, rgba(255, 190, 11, 0.2), transparent 70%); }
     .game-title { font-size: 1.25rem; font-weight: 800; color: white; margin-bottom: 8px; font-family: var(--font); text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
@@ -155,7 +155,7 @@ export function renderGames(render) {
   const bgHTML = `
     <style>
       .theme-games::before {
-        background-image: url('./assets/images/gaming_anime_bg_hq.png') !important;
+        background-image: url('https://t4.ftcdn.net/jpg/02/98/90/73/240_F_298907359_ciqlDb1SVxmr3PIv5wKcYqZ1rvsX7E8a.jpg') !important;
         background-position: center !important;
         background-size: cover !important;
         background-attachment: fixed !important;
@@ -284,17 +284,17 @@ function proceedToNextBattleQuestion(renderFn) {
   g.feedbackStatus = null;
   g.selectedAns = null;
   g.currentQuestionIndex++;
-  
+
   if (g.currentQuestionIndex >= g.total) {
-     g.isOver = true;
-     if (state.user) {
-        state.user.xp += g.xpEarned;
-        if (g.score >= Math.ceil(g.total / 2)) {
-          const extraXp = completeAChallenge();
-          state.user.xp += extraXp;
-          if (extraXp > 0) state.xpPopup = `+${extraXp} Challenge Bonus!`;
-        }
-     }
+    g.isOver = true;
+    if (state.user) {
+      state.user.xp += g.xpEarned;
+      if (g.score >= Math.ceil(g.total / 2)) {
+        const extraXp = completeAChallenge();
+        state.user.xp += extraXp;
+        if (extraXp > 0) state.xpPopup = `+${extraXp} Challenge Bonus!`;
+      }
+    }
   } else {
     g.currentQuestion = g.questions[g.currentQuestionIndex];
     startBattleTimer(renderFn);
@@ -331,25 +331,25 @@ function renderBattleGame() {
         <h3 style="margin-bottom: 24px; font-size: 1.3rem; line-height: 1.5">${q.q}</h3>
         <div>
           ${q.options.map(opt => {
-            let btnStyle = "";
-            if (g.feedbackStatus) {
-              if (opt === q.ans) {
-                btnStyle = "background: rgba(0, 255, 136, 0.2); border-color: var(--green); color: var(--green);";
-              } else if (opt === g.selectedAns) {
-                btnStyle = "background: rgba(247, 37, 133, 0.2); border-color: var(--pink); text-decoration: line-through; color: var(--pink);";
-              } else {
-                btnStyle = "opacity: 0.3;";
-              }
-            }
-            return `
+    let btnStyle = "";
+    if (g.feedbackStatus) {
+      if (opt === q.ans) {
+        btnStyle = "background: rgba(0, 255, 136, 0.2); border-color: var(--green); color: var(--green);";
+      } else if (opt === g.selectedAns) {
+        btnStyle = "background: rgba(247, 37, 133, 0.2); border-color: var(--pink); text-decoration: line-through; color: var(--pink);";
+      } else {
+        btnStyle = "opacity: 0.3;";
+      }
+    }
+    return `
             <button class="mcq-option" ${g.feedbackStatus ? "disabled" : ""} style="${btnStyle}" data-action="answer-mcq" data-val="${opt}">
                ${opt}
             </button>
             `;
-          }).join("")}
+  }).join("")}
         </div>
         ${g.feedbackStatus ? `
-          <div class="stagger-in" style="margin-top: 20px; text-align: center; font-weight: bold; font-size: 1.2rem; font-family: var(--mono); color: ${g.feedbackStatus==='correct'?'var(--green)':g.feedbackStatus==='wrong'?'var(--pink)':'var(--yellow)'}">
+          <div class="stagger-in" style="margin-top: 20px; text-align: center; font-weight: bold; font-size: 1.2rem; font-family: var(--mono); color: ${g.feedbackStatus === 'correct' ? 'var(--green)' : g.feedbackStatus === 'wrong' ? 'var(--pink)' : 'var(--yellow)'}">
              ${g.feedbackStatus === 'correct' ? '✅ Correct! +100 XP' : g.feedbackStatus === 'wrong' ? '❌ Wrong Answer Locked.' : '⏳ Time Expired!'}
           </div>
         ` : ''}
@@ -814,7 +814,7 @@ export function handleGamesAction(event, render) {
       selectedAns: null
     };
     state.activeGame = 'battle';
-    if(state.battleState.currentQuestion) {
+    if (state.battleState.currentQuestion) {
       startBattleTimer(render);
     }
     render();
@@ -834,7 +834,7 @@ export function handleGamesAction(event, render) {
     } else {
       g.feedbackStatus = "wrong";
     }
-    
+
     clearInterval(battleTimerId);
     render();
     setTimeout(() => proceedToNextBattleQuestion(render), 2500);
